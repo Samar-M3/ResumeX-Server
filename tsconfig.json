@@ -3,6 +3,8 @@
   "compilerOptions": {
     // File Layout
     "rootDir": "./src",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
     "outDir": "./dist",
 
     // Environment Settings
