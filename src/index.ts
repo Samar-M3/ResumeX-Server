@@ -1,13 +1,16 @@
-import express from "express";
 import dotenv from "dotenv"
-const app= express();
-dotenv.config();
-
+import app from "./app.ts";
+import mongoose from "mongoose";
+dotenv.config({quiet:true});
 const PORT= process.env.port || 5000
-app.get("/", (req,res)=>{
-    res.send("Server running!");
+
+mongoose.connect(process.env.MONGODB_URI || "").then(()=>{
+    console.log("Connected to MongoDB");
+    app.listen(PORT, ()=>{
+        console.log(`Server running on port ${PORT}`)
+    })
+}).catch((err)=>{
+    console.log(err)
 })
 
-app.listen(PORT, ()=>{
-    console.log(`Server running on port ${PORT}`)
-})
+
