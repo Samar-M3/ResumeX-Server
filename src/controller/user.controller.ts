@@ -69,9 +69,18 @@ const register= async (req:any,res:any)=>{
        const user= await User.create({...value, password:hash})
       const { password, ...userWithoutPassword } = user.toObject();
 
-      const token = jwt.sign(userWithoutPassword, process.env.JWT_SECRET as string,{
-        expiresIn:"7d"
-      })
+      const jwtSecret = process.env.JWT_SECRET || "resumex-dev-secret";
+      const token = jwt.sign(
+        {
+          id: user._id,
+          username: user.username,
+          email: user.email,
+        },
+        jwtSecret,
+        {
+          expiresIn: "7d",
+        }
+      );
       res.status(200).json({
         success:true,
         message:"User registered successfully",
@@ -118,7 +127,8 @@ const login= async (req:any,res:any)=>{
             email:user.email,
             id:user._id,
         }
-        const token= jwt.sign(tokenPayload, process.env.JWT_SECRET as string,{
+        const jwtSecret = process.env.JWT_SECRET || "resumex-dev-secret";
+        const token= jwt.sign(tokenPayload, jwtSecret,{
             expiresIn:"7d"
         })
 
@@ -140,6 +150,13 @@ const login= async (req:any,res:any)=>{
     }
 }
 
+const me = async (req: any, res: any) => {
+    return res.status(200).json({
+        success: true,
+        user: req.user,
+    });
+};
+
 export default {
-    register, login
+    register, login, me
 }

@@ -1,21 +1,28 @@
 import express from "express";
 import UserRouter from "./auth.ts";
-const router= express.Router();
-import path from "path";
+import ResumeRouter from "./resume.ts";
 
-const routers=[
-    {
-        path:"/users",
-        route:UserRouter
+const router = express.Router();
+
+const routers = [
+  {
+    path: "/users",
+    route: UserRouter,
+  },
+  {
+    path: "/resumes",
+    route: ResumeRouter,
+  },
+  {
+    path: "/test",
+    route: (_req: express.Request, res: express.Response) => {
+      res.json({ status: "ok", message: "ResumeX API v1 is healthy" });
     },
-    {
-        path:"/test",
-        route:(req:any,res:any)=>{res.send('test route');}
-    }
-]
-routers.map((route:any)=>{
-    router.use(route.path, route.route)
+  },
+];
 
-})
+routers.forEach((route) => {
+  router.use(route.path, route.route);
+});
 
-export default router
+export default router;
