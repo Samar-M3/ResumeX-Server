@@ -4,7 +4,7 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
 const registerSchema= Joi.object({
-    username: Joi.string().min(3).max(30).required().messages({
+    username: Joi.string().trim().min(3).max(30).required().messages({
     "string.base": "Username must be a text value",
     // "string.alphanum": "Username must only contain letters and numbers",
     "string.empty": "Username is required",
@@ -13,6 +13,8 @@ const registerSchema= Joi.object({
   }),
    
   email: Joi.string()
+    .trim()
+    .lowercase()
     .email({ tlds: { allow: false } })
     .required()
     .messages({
@@ -30,6 +32,7 @@ const registerSchema= Joi.object({
 const loginSchema = Joi.object({
   email: Joi.string()
     .trim()
+    .lowercase()
     .email({ tlds: { allow: false } })
     .required()
     .messages({

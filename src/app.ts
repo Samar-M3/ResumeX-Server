@@ -16,4 +16,30 @@ app.get("/", (_req, res) => {
   res.json({ status: "ok", service: "ResumeX API" });
 });
 
+app.use(
+  (
+    err: any,
+    _req: express.Request,
+    res: express.Response,
+    _next: express.NextFunction
+  ) => {
+    if (err?.code === "LIMIT_FILE_SIZE") {
+      return res.status(400).json({
+        success: false,
+        message: "Uploaded file is too large. Maximum size is 5MB.",
+      });
+    }
+    if (err instanceof SyntaxError && "body" in err) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid JSON payload.",
+      });
+    }
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error.",
+    });
+  }
+);
+
 export default app;
