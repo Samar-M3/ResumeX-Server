@@ -16,6 +16,13 @@ app.get("/", (_req, res) => {
   res.json({ status: "ok", service: "ResumeX API" });
 });
 
+app.use((_req: express.Request, res: express.Response) => {
+  res.status(404).json({
+    success: false,
+    message: "API route not found.",
+  });
+});
+
 app.use(
   (
     err: any,
@@ -27,6 +34,12 @@ app.use(
       return res.status(400).json({
         success: false,
         message: "Uploaded file is too large. Maximum size is 5MB.",
+      });
+    }
+    if (err?.code === "INVALID_FILE_TYPE") {
+      return res.status(400).json({
+        success: false,
+        message: err.message,
       });
     }
     if (err instanceof SyntaxError && "body" in err) {
