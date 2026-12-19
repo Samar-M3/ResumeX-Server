@@ -473,7 +473,38 @@ const getHistory = async (req: AuthRequest, res: Response) => {
   }
 };
 
+const deleteHistoryItem = async (req: AuthRequest, res: Response) => {
+  try {
+    if (!req.user?.id) {
+      return res.status(401).json({
+        success: false,
+        message: "Authentication required.",
+      });
+    }
+    const deleted = await ResumeAnalysis.findOneAndDelete({
+      _id: req.params.id,
+      userId: req.user.id,
+    });
+    if (!deleted) {
+      return res.status(404).json({
+        success: false,
+        message: "Analysis record not found.",
+      });
+    }
+    return res.status(200).json({
+      success: true,
+      message: "Analysis deleted.",
+    });
+  } catch {
+    return res.status(500).json({
+      success: false,
+      message: "Failed to delete analysis record.",
+    });
+  }
+};
+
 export default {
   analyzeResume,
   getHistory,
+  deleteHistoryItem,
 };
